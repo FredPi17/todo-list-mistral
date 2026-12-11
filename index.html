@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>📝 Ma Todo List</h1>
+      <p class="subtitle" id="counter">0 tâche restante</p>
+    </header>
+
+    <form id="todo-form" autocomplete="off">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="Ajouter une tâche…"
+        maxlength="200"
+        required
+      />
+      <button type="submit" aria-label="Ajouter">＋</button>
+    </form>
+
+    <div class="filters" role="tablist">
+      <button class="filter active" data-filter="all">Toutes</button>
+      <button class="filter" data-filter="active">À faire</button>
+      <button class="filter" data-filter="done">Terminées</button>
+      <button class="clear" id="clear-done">Supprimer terminées</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <p class="empty" id="empty-message">Aucune tâche ici ✨</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
