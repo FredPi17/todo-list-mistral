@@ -13,6 +13,12 @@
       <p class="subtitle" id="counter">0 tâche restante</p>
     </header>
 
+    <div class="toolbar">
+      <button id="ai-btn" class="tool" type="button">✨ Assistant IA</button>
+      <button id="sync-btn" class="tool" type="button">🔄 Notion</button>
+      <button id="settings-btn" class="tool icon" type="button" aria-label="Réglages">⚙️</button>
+    </div>
+
     <form id="todo-form" autocomplete="off">
       <input
         type="text"
@@ -34,6 +40,34 @@
     <ul id="todo-list"></ul>
 
     <p class="empty" id="empty-message">Aucune tâche ici ✨</p>
+
+    <div id="ai-panel" class="panel hidden">
+      <h2>✨ Assistant IA (Claude)</h2>
+      <p class="panel-hint">Décrivez vos tâches en langage naturel, Claude les transforme en liste.</p>
+      <textarea id="ai-input" rows="4" placeholder="Ex : je dois appeler le garage demain, acheter du pain, préparer la présentation de vendredi…"></textarea>
+      <button id="ai-run" class="primary" type="button">Générer les tâches</button>
+    </div>
+
+    <div id="settings-panel" class="panel hidden">
+      <h2>⚙️ Réglages</h2>
+      <p class="panel-hint">Les clés sont stockées uniquement dans votre navigateur (localStorage).</p>
+      <label>Proxy Notion (URL du serveur local)
+        <input id="set-proxy" type="text" placeholder="http://localhost:3000" />
+      </label>
+      <label>Token d'intégration Notion
+        <input id="set-notion-token" type="password" placeholder="ntn_… ou secret_…" />
+      </label>
+      <label>ID de la base de données Notion
+        <input id="set-notion-db" type="text" placeholder="32 caractères, depuis l'URL de la base" />
+      </label>
+      <label>Propriété titre de la base
+        <input id="set-title-prop" type="text" placeholder="Name" />
+      </label>
+      <label>Clé API Anthropic (Claude)
+        <input id="set-claude-key" type="password" placeholder="sk-ant-…" />
+      </label>
+      <button id="settings-save" class="primary" type="button">Enregistrer</button>
+    </div>
   </main>
 
   <script src="app.js"></script>
